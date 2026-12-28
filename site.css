@@ -181,7 +181,7 @@ cite{font-style:italic}
  .strip-row{grid-template-columns:repeat(6,minmax(0,1fr))}.yr .pic{height:150px;margin-bottom:8px}dl,.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .five{grid-template-columns:minmax(0,1fr)}.five li{border-bottom:1px solid var(--line);padding:18px 0}.five b{margin-bottom:6px}.scan>div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 40px}
  .ranges>div,.shares>div,.held>div{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}.ranges span,.shares span,.held h3{grid-area:1/1/2/2}.ranges b,.shares b,.held b{grid-area:1/2/2/3}.ranges i,.shares i,.held p{grid-area:2/1/3/3}.ranges i{height:26px}.shares i{margin-top:12px}
- .ranges .ticks{padding-top:0}.ranges .ticks b{display:none}.play{flex-direction:column;align-items:flex-start}.play div,.play button{width:100%}.turn{gap:14px;font-size:16px}
+ .ranges .ticks{padding-top:0}.ranges .ticks b{display:none}.play{flex-direction:column;align-items:flex-start}.play div{width:100%}.play button{flex:1;min-width:0}.turn{gap:14px;font-size:16px}
  .title .top{display:block}.title .stamp{margin:26px 0 0 6px}
  .dial{gap:14px;padding-block:22px}.dial .lead{max-width:none}
  .head{align-items:flex-start;flex-direction:column}.stamp{margin:6px 0 0 6px}
