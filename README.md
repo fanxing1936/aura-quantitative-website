@@ -1,85 +1,40 @@
-# AURA / 01 — Quantitative Futures
+# AURA
 
-一个面向股票量化研究公司的多页面商业官网。项目将实时市场信息、系统化模型展示与欧洲古典艺术语言结合，并以牛皮纸、撕边拼贴、旧版画和克制的高饱和强调色构建统一视觉体系。
+I test trading ideas on real prices, take off the costs, and publish the answer whether it works or not.
 
-![AURA / 01](public/brand/aura-scene-mark-512.png)
-
-## 项目特色
-
-- 纯 HTML、CSS 与 JavaScript，无需构建工具即可运行
-- 英语、简体中文、繁体中文三语言切换
-- 模拟实时市场行情、模型置信度与风险收益展示
-- 完整模型总账：收益、波动率、换手率、因子暴露与风险预算
-- 响应式桌面端、平板端和移动端布局
-- 多页面信息架构：研究、策略、量化实验室、团队理念、视觉图谱与联系页面
-- Scene Distillation / Gathered Scenes Zine 风格的古典艺术素材
-- 本地打开即可使用，也可部署到 GitHub Pages 或任意静态托管平台
-
-## 页面结构
-
-| 页面 | 文件 | 内容 |
+| Study | Question | Result |
 | --- | --- | --- |
-| 首页 | `index.html` | 品牌主张、市场数据、模型总账、研究方法与联系入口 |
-| 量化研究 | `research.html` | 数据体系、模型研究与风险科学 |
-| 策略体系 | `strategies.html` | 趋势动量、相对价值与动态配置 |
-| 量化实验室 | `quant.html` | 动态行情、收益路径、波动率、因子模型、相关矩阵与理论计算 |
-| 理念与团队 | `studio.html` | 古典技艺与现代计算的品牌理念 |
-| 视觉图谱 | `archive.html` | 结构、周期、迁徙与尺度四个视觉主题 |
-| 联系 | `contact.html` | 机构合作与研究交流入口 |
+| [01](studies/01.html) One company, two prices | Can you trade the gap between Alphabet's two share classes? | Not passed |
+| [02](studies/02.html) The next five minutes | Are very short moves in the S&P 500 a coin flip, and can you bet on them if they aren't? | Marginal |
+| [03](studies/03.html) Two companies, one trade | When one of two near twins falls behind, does it catch up? | Not passed |
 
-## 本地使用
+How a study is done, and the five marks it has to pass, are on the [method page](method.html).
 
-1. 下载或克隆仓库。
-2. 保持所有文件与 `public` 文件夹的相对位置不变。
-3. 双击 `index.html` 即可打开首页。
+## Open it
 
-无需执行 `npm install`，也无需启动开发服务器。
+Download the repository and open `index.html`. It is plain HTML, CSS and JavaScript: no server, no install, no keys.
 
-## 项目文件
+## What is where
 
-```text
-.
-├── index.html
-├── research.html
-├── strategies.html
-├── quant.html
-├── studio.html
-├── archive.html
-├── contact.html
-├── styles.css
-├── main.js
-├── pages.js
-├── archive.js
-├── localization-extra.js
-├── market-localization.js
-└── public/
-    ├── art/
-    ├── brand/
-    └── cutouts/
-```
+- `studies/list.js`: every study. The home page and the folio are drawn from it.
+- `studies/01.js` to `03.js`: the words and numbers of each study. No share prices, only percentages and counts.
+- `site.css`, `site.js`: shared by every page. `home.js` draws the sea on the home page.
+- `_build/`: the brief (in Chinese), a blank study to copy, and the scripts behind the prints. Not part of the site.
 
-## GitHub Pages
+## Pictures and fonts
 
-仓库上传后，可在 GitHub 的 **Settings → Pages** 中选择：
+Most prints start from paintings in the public domain, credited on the pages that use them. The pictures of studies 01 and 02 were made with AI, and their pages say so. IM Fell Double Pica and Hanken Grotesk are under the SIL Open Font License, see `fonts/`.
 
-- Source: `Deploy from a branch`
-- Branch: `main`
-- Folder: `/ (root)`
-
-保存后即可通过 GitHub Pages 访问。
-
-## 数据说明
-
-网站中的股票行情、收益表现、因子暴露、风险预算与模型指标均为视觉演示数据，不代表真实投资业绩，也不构成投资建议。
-
-## License
-
-网页代码可用于项目展示与二次开发。艺术素材、品牌标识及视觉资产的商业使用权请由项目所有者另行确认。
+This is personal research, not investment advice.
 
 ---
 
-## English
+## 中文
 
-A multilingual static website for a quantitative equity research firm, combining institutional market telemetry with a classical European paper-collage aesthetic.
+AURA 是我的个人研究站：用真实价格检验交易想法，扣掉成本，不管行不行都把结果写出来。没通过的和通过的放在一起，一样显眼。
 
-The site runs directly from `index.html`, requires no build tools, and includes responsive layouts plus English, Simplified Chinese, and Traditional Chinese localization.
+- 双击 `index.html` 就能看，不用服务器，也不用安装。
+- 目前有三篇：01 没通过，02 勉强，03 没通过。
+- 加一篇新研究的步骤写在 `_build/BRIEF.md`。
+
+个人研究，不构成投资建议。
