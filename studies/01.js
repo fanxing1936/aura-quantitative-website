@@ -1,0 +1,45 @@
+/* Study 01. Everything its page shows, and the weekly gap that moves the tear on the home page.
+   No share prices in here, only differences in percent. */
+AURA.gap={start:"2015-01-02",last:"2026-12-24",weekly:[1.18,1.19,0.74,0.65,0.84,0.82,0.67,0.8,1.03,1.2,1.32,1.1,1.96,1.36,1.86,1.94,1.8,2.47,1.99,2.37,2.67,2.48,3.04,2.84,3.88,4.02,4.57,4.9,3.97,5.01,5.1,4.58,4.91,5.15,4.65,4.7,4.72,5.03,4.6,4.8,4.29,5.0,2.47,3.74,3.79,3.22,2.7,2.89,1.62,1.56,2.37,2.33,2.52,2.3,2.31,2.79,2.48,2.95,3.59,3.02,2.81,2.72,2.48,2.41,2.66,2.63,2.75,2.77,2.64,2.15,1.98,1.97,1.69,2.04,1.87,1.92,1.81,1.48,1.58,1.72,2.19,2.23,2.93,3.16,3.04,3.12,3.08,3.29,3.79,3.78,3.57,3.44,3.31,3.35,3.09,3.04,2.5,2.35,2.03,2.44,1.86,2.55,2.41,2.26,2.67,2.36,2.85,2.88,2.64,2.33,2.6,2.23,2.31,2.41,2.15,2.38,2.54,2.2,2.11,2.02,1.87,2.05,2.5,2.46,2.21,2.24,2.1,2.14,2.0,2.12,2.31,2.42,2.19,2.15,1.78,1.92,1.72,1.7,1.6,1.56,1.61,1.63,1.59,1.52,1.51,1.84,1.71,1.41,1.7,1.56,1.65,1.53,1.48,1.19,0.73,0.82,0.67,0.73,0.75,0.53,1.0,0.66,0.82,0.06,0.12,0.48,0.07,-0.12,0.49,0.52,0.29,0.66,0.41,0.14,0.27,0.47,0.31,0.78,1.38,1.06,0.61,1.2,1.21,1.31,1.31,1.09,1.16,1.18,1.2,1.24,1.32,1.12,1.1,0.46,0.52,1.14,0.91,0.94,0.8,1.15,1.3,1.02,0.64,0.61,1.39,0.96,0.92,1.2,0.93,0.69,0.69,0.82,0.96,0.71,0.67,0.54,0.56,0.66,0.67,0.49,0.18,0.31,0.36,0.4,0.41,0.41,0.35,0.29,0.56,0.45,0.26,0.22,0.09,0.31,0.17,0.1,0.04,0.13,-0.42,0.2,0.07,0.14,0.2,0.2,0.12,0.04,-0.01,0.07,0.16,0.02,-0.09,-0.07,-0.12,-0.18,-0.1,-0.13,-0.07,-0.09,-0.07,0.12,0.2,0.06,-0.05,-0.06,-0.04,-0.1,-0.01,-0.13,-0.11,-0.01,-0.21,-0.45,-0.38,-0.04,-0.47,-0.4,-0.33,-0.21,-0.25,-0.29,-0.01,0.2,0.32,0.11,-0.02,-0.49,0.19,0.36,-0.18,0.09,-0.24,0.34,0.26,-0.21,-0.31,-0.3,-0.62,-0.33,-0.61,-0.41,-0.19,-0.31,-0.34,-0.49,-0.3,-0.11,-0.27,-0.33,-0.34,-0.23,-0.39,-0.28,-0.27,0.04,-0.52,-0.49,-0.45,-0.46,-0.44,-0.43,-0.59,-0.73,-0.54,-0.58,-0.79,-0.53,-0.37,-0.67,-0.65,-0.66,-2.35,-1.95,-1.63,-2.17,-2.27,-2.37,-3.33,-4.35,-3.53,-2.69,-3.13,-3.7,-3.48,-0.37,-0.95,-0.49,-0.73,-0.38,-0.72,-0.74,-0.47,-0.29,0.06,-0.19,-0.22,-0.76,-0.15,-0.26,-0.65,-0.68,-0.44,-0.36,-0.45,-0.75,-0.15,0.12,0.01,-0.22,0.2,0.05,0.19,0.11,-0.05,-0.04,-0.16,-0.46,-0.49,0.11,-0.39,-0.54,-0.41,0.02,-0.75,0.07,-0.4,-0.37,-0.43,-0.02,-0.24,-0.67,-0.47,-0.31,-0.68,-0.88,-0.42,-0.27,-0.63,-0.79,-0.77,-0.86,-0.76,-1.01,-0.8,-0.43,-0.52,-0.89,-0.64,-0.34,-0.3,-0.14,-0.33,-0.38,-0.14,-0.39,-0.26,-0.66,-0.65,-0.56,-0.93,-0.73,-1.27,-1.33,-0.42,-0.31,-0.25,-0.25,-0.39,-0.42,-0.82,-0.58,-0.26,-0.44,-0.54,-0.47,-0.81,-0.61,-0.35,-0.4,-0.65,-0.45,-0.52,-0.43,-0.55,-1.05,-0.55,-0.22,-0.24,-0.32,-0.33,-0.47,-0.51,-0.62,-0.83,-0.6,-0.65,-0.76,-0.75,-0.83,-0.88,-0.83,-1.0,-0.97,-1.1,-1.19,-1.11,-1.1,-1.21,-0.93,-0.86,-0.88,-1.21,-1.1,-1.07,-1.04,-0.81,-0.81,-0.87,-0.92,-0.68,-0.65,-0.7,-0.66,-0.87,-0.94,-0.92,-1.05,-1.0,-1.04,-0.96,-0.69,-0.76,-0.84,-0.85,-0.89,-0.35,-0.69,-0.71,-0.92,-0.96,-1.0,-1.03,-1.04,-1.08,-1.08,-1.05,-0.8,-0.57,-0.64,-0.81,-0.89,-0.78,-0.99,-1.03,-0.79,-0.84,-0.81,-1.09,-0.9,-1.01,-0.82,-0.8,-0.66,-0.69,-0.58,-0.78,-0.84,-0.77,-0.96,-0.88,-1.06,-1.13,-1.08,-1.27,-1.36,-1.11,-1.45,-1.42,-1.43,-1.15,-1.07,-1.06,-0.74,-0.66,-0.64,-0.71,-0.69,-0.65,0.15,-0.56,-0.62,-0.47,-0.46,-0.43,-0.33,-0.49,-0.3,-0.29,-0.07,-0.24,-0.2,-0.26,-0.45,-0.39,-0.19,-0.23,-0.22,-0.31,-0.21,0.0,0.02,-0.25,-0.4,-0.47,-0.46,-0.05,-0.17,-0.1,-0.15,-0.16,-0.07,-0.1,0.03,0.11,0.07,0.27,0.74,0.21,0.44,0.48,0.67,0.61,0.64,0.94,0.88,0.95,1.04,0.76,0.42,0.16,0.81,1.05,0.61,0.19,0.2,-0.15,0.23,0.69,0.9,1.08,0.94,0.91,1.49,0.83,0.93,1.09,1.09,0.92,0.58,0.3,1.11,0.49,0.92,1.29,1.53,1.39,1.28]};
+(AURA.data=AURA.data||{})["01"]={
+  ask:"Can you trade the gap?",
+  answer:"No. The gap moves, but nothing forces it to close, and the costs eat most of what is left.",
+  facts:[["Prices","January 2016 to December 2026"],["Tuned on","2016 to 2020"],["Tested on","2021 to 2026, once"],["Updated","28 December 2026"]],
+  sections:[
+    {type:"text",title:"The idea",body:[
+      "Alphabet's class A and class C shares pay the same dividends. Class A has a vote and class C doesn't. If one gets cheap against the other, buy the cheap one, sell the dear one short, and wait for the gap to close.",
+      "The trouble is the word wait. If you hold one class you have no right to swap it for the other, so nothing forces the prices together. Berkshire Hathaway shows the difference. Its class A share can be swapped for 1,500 class B shares on any day, and since 2016 the middle gap there has been 0.09%."]},
+    {type:"years",title:"The two halves never have to meet",art:"img/venice.webp",data:[[2015,2.9],[2016,2.6],[2017,1.9],[2018,0.8],[2019,0.2],[2020,-0.2],[2021,-1.1],[2022,-0.4],[2023,-0.7],[2024,-0.9],[2025,-0.6],[2026,0.6]],
+      note:"Average price of Alphabet class A against class C in each year. Each tear is as wide as that year's gap, whichever way it goes."},
+    {type:"bars",title:"Three ways to trade it",body:[
+      "The rules and the pass marks were written down before the test. The first two ways were filled at the quotes of the day. The third used average prices and a sample of quotes, which flatters it a little, and it still lost."],
+      from:-11.6,to:3.4,rows:[
+      {title:"Buy the cheap class, short the dear one",text:"It traded 5 times in six years. The pass mark asked for 20.",value:0.16,mark:2},
+      {title:"Only ever own the cheaper class",text:"Measured against holding half of each.",value:0.25,mark:0.5},
+      {title:"Trade the gap within the day",text:"693 trades. The costs were more than three times the gain.",value:-10.5,mark:2}],
+      note:"Return a year on $10,000 after costs, 2021 to 2026. The green line is the pass mark."},
+    {type:"text",title:"Why so little is left",body:[
+      "One round trip is four orders, and small orders pay the minimum fee. On $10,000, held for 16 days, the gap has to close by about 0.16% before the trade makes anything.",
+      "Owning only the cheaper class does look like a real effect. Looking back, all six versions of that rule beat holding half of each, by 0.24% to 0.87% a year. It's just small, and I only know that after the fact."]},
+    {type:"strips",title:"A wider, rougher look",body:[
+      "I also ran the idea on nine companies with two share classes, using daily prices and estimated costs. Each mark is one version of the rule, tuned before 2022 and tested on 2022 to 2026. What matters most is how soon you can trade.",
+      "The next morning's open looks slightly profitable here. Raise the costs by half and the middle version loses 0.09% a year. The stricter test above covers one company but pays the fees and quotes of the day, so that is the one I go by."],
+      from:-3.6,to:2.6,ticks:[-3,-2,-1,0,1,2],unit:"%",rows:[
+      {title:"At the closing price that gave the signal",text:"24 of 24 made money. In real life you can't: you only know that price once the market has shut.",values:[0.26,0.36,0.41,0.45,0.63,0.66,0.74,0.76,1.0,1.01,1.05,1.17,1.22,1.25,1.25,1.42,1.51,1.59,1.7,1.75,1.79,2.03,2.09,2.2]},
+      {title:"At the next morning's open",text:"23 of 24 made money, typically 0.5% a year.",values:[-0.2,0.12,0.13,0.15,0.18,0.22,0.28,0.32,0.32,0.4,0.45,0.47,0.56,0.57,0.58,0.6,0.64,0.64,0.66,0.68,0.69,0.72,0.95,0.95]},
+      {title:"At the next day's close",text:"None made money. The typical version lost 0.9% a year.",values:[-3.28,-2.55,-2.3,-1.66,-1.53,-1.23,-1.22,-1.12,-1.09,-1.02,-0.9,-0.89,-0.86,-0.85,-0.84,-0.67,-0.65,-0.56,-0.56,-0.46,-0.4,-0.29,-0.25,-0.23]}],
+      note:"Return a year after costs, on the money in each side of the trade."},
+    {type:"scan",title:"Was there anything to trade on 24 December 2026?",body:[
+      "No. The rule acts when a gap is more than 3 standard deviations from its 60-day average. None of the nine had got there."],
+      limit:3,rows:[["News Corp",-1.84],["Zillow",-1.29],["Formula One Group",-0.86],["Alphabet",0.76],["Liberty Global",-0.66],["Liberty Latin America",-0.58],["Fox",0.32],["Under Armour",0.13],["Berkshire Hathaway",-0.03]],
+      note:"Distance from the 60-day average, in standard deviations. The green lines are where the rule would act."},
+    {type:"text",title:"One thing worth a second look",body:[
+      "I ran the same rules, unchanged, on four other companies. At Zillow, owning only the cheaper class beat holding half of each by 3.39% a year. It was ahead in the tuning years too, by 1.53%.",
+      "I don't count it as a pass. I picked it out after seeing the results, about 70% of the gain came in 2021, and you would have to want to own Zillow in the first place. It needs a test of its own, with the pass mark set first."]},
+    {type:"list",title:"What could be wrong",items:[
+      "The cost of borrowing shares is an estimate, 1% a year. I couldn't find the real figure.",
+      "The long and short rule was tuned on only 3 trades, so its settings mean little.",
+      "Only companies that still trade today are in the sample, which makes the results look a little better than they were.",
+      "In the nine-company look every trading cost is an estimate, because daily prices don't show the real bid and ask."]}
+  ]
+};

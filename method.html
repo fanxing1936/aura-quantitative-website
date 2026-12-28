@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method | AURA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How I test a trading idea, and what it has to do to pass.">
+<meta property="og:title" content="Method | AURA">
+<meta property="og:description" content="How I test a trading idea, and what it has to do to pass.">
+<meta property="og:image" content="thumb.jpg">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="index.html">AURA</a>
+  <nav aria-label="Main"><a href="folio.html">Folio</a><a href="method.html" aria-current=page>Method</a><a href="contact.html">Write to me</a></nav>
+</header>
+<main>
+<section class="band gate">
+  <div><h1>What an idea has to get through</h1>
+  <p class="intro">Most trading ideas look good until you add the costs, or until you test them on years they haven't seen. So every study here is weighed the same way.</p></div>
+  <div><img src="img/balance.webp" alt="Engraving of a woman in a blue jacket holding a small balance over a table, its two pans empty and level" width="1300" height="1262"><p class="credit">Picture after <a target="_blank" rel="noopener" href="https://www.nga.gov/artworks/1236-woman-holding-balance"><cite>Woman Holding a Balance</cite></a> by Johannes Vermeer, c. 1664. National Gallery of Art, Washington.</p></div>
+</section>
+<section class="band" id="guess">
+  <h2>Try it: twenty guesses</h2>
+  <p class="intro">Look at the bars and call the next one. White closed higher, black closed lower.</p>
+  <svg role="img" aria-label="A bar chart made of random steps"></svg>
+  <div class="play"><p class="say" aria-live="polite">Will the next bar close higher or lower?</p><div><button type="button" data-guess="up">Higher</button><button type="button" data-guess="down">Lower</button><button type="button" data-again hidden>Play again</button></div></div>
+</section>
+<section class="band tests">
+  <h2>How a study is done</h2>
+  <ol>
+    <li>Write the rule and the pass mark before seeing any result.</li>
+    <li>Tune on the early years. Test once on the later ones.</li>
+    <li>Use prices you could really have got, and take off every fee.</li>
+    <li>Say how many versions were tried, and what could be wrong.</li>
+    <li>Publish it either way.</li>
+  </ol>
+</section>
+<section class="band">
+  <h2>Five marks to pass</h2>
+  <p class="intro">These apply from study 04 on. A study can set a stricter mark of its own, as long as it's written down before the test.</p>
+  <ol class="five">
+    <li><b>Above zero</b><p>After costs, the middle result of all the versions makes money in the test years.</p></li>
+    <li><b>7 in 10</b><p>At least 70% of the versions make money, so it doesn't hang on one lucky setting.</p></li>
+    <li><b>1.5 times</b><p>It still makes money if the costs turn out half as high again.</p></li>
+    <li><b>30 trades</b><p>At least that many in the test years. With fewer, you can't tell much.</p></li>
+    <li><b>t of 2</b><p>A t-value of 2 or more on monthly returns, so it's unlikely to be luck.</p></li>
+  </ol>
+</section>
+<section class="band">
+  <h2>The marks before these</h2>
+  <p class="intro">The first three studies came before the five marks. Studies 01 and 03 had their own, written down before their tests on 2021 to 2026. Study 02 had none, so I held it up to the five afterwards.</p>
+  <div class="marks">
+    <div><h3><span class="plate">Study 01</span>Buy the cheap class, short the dear one</h3><p><span>Needed</span> 2% a year and 20 trades</p><p><span>Got</span> <b>0.16% a year and 5 trades</b></p></div>
+    <div><h3><span class="plate">Study 01</span>Only ever own the cheaper class</h3><p><span>Needed</span> 0.5% a year more than half of each</p><p><span>Got</span> <b>0.25% a year more</b></p></div>
+    <div><h3><span class="plate">Study 01</span>Trade the gap within the day</h3><p><span>Needed</span> 2% a year</p><p><span>Got</span> <b class="loss">−10.5% a year</b></p></div>
+    <div><h3><span class="plate">Study 03</span>Buy the company behind, short the one ahead</h3><p><span>Needed</span> 2% a year and a t-value of 2</p><p><span>Got</span> <b class="loss">−7.9% a year and a t-value of −2.5</b></p></div>
+    <div><h3><span class="plate">Study 03</span>Only buy the company behind</h3><p><span>Needed</span> 0.5% a year more than half of each, and a t-value of 2</p><p><span>Got</span> <b class="loss">4.7% a year less, and a t-value of −2.1</b></p></div>
+  </div>
+</section>
+<section class="band last">
+  <h2>What the stamps mean</h2>
+  <div class="stamps">
+    <div><div data-stamp="passed"></div><p>All five marks.</p></div>
+    <div><div data-stamp="marginal"></div><p>It makes money after costs, but one or more of the others is missed or not tested.</p></div>
+    <div><div data-stamp="failed"></div><p>It doesn't make money after costs, or it misses the mark it set for itself.</p></div>
+    <div><div data-stamp="progress"></div><p>Still being tested. No numbers until it's done.</p></div>
+  </div>
+</section>
+</main>
+<footer><p>AURA is personal research, not investment advice.</p></footer>
+<script src="studies/list.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
