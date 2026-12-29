@@ -12,8 +12,10 @@
 | 第 01 篇 | `studies/01.html` | One company, two prices，Not passed |
 | 第 02 篇 | `studies/02.html` | The next five minutes，Marginal |
 | 第 03 篇 | `studies/03.html` | Two companies, one trade，Not passed |
+| 第 04 篇 | `studies/04.html` | The price of a long shot，Not passed |
+| 小世界 | `worlds/01.html` 到 `04.html` | 每篇一个，在数据文件里用 `world` 指过去，源码不在这个仓库里 |
 
-`site.css`、`site.js` 全站共用，`home.js` 只管首页那片海。`studies/01.js` 到 `03.js` 是每篇的文字和数字。`_build/` 是这份说明、加研究用的空白模板和刻版脚本，不属于网站。脚本开头的路径是做图时那台机器的，用之前改成你的；原图要从下面图片表里的博物馆页面重新下载。
+`site.css`、`site.js` 全站共用，`home.js` 只管首页那片海。`studies/01.js` 到 `04.js` 是每篇的文字和数字。`_build/` 是这份说明、加研究用的空白模板和刻版脚本，不属于网站。脚本开头的路径是做图时那台机器的，用之前改成你的；原图要从下面图片表里的博物馆页面重新下载。
 
 ## 不能破的规矩
 - 全站只用英文，句子短，用普通词。
@@ -39,20 +41,20 @@
 3. 用真手机打开首页和三篇研究各看一遍，第 01 篇拖一下裂口，第 02、03 篇按一遍按钮。
 
 ## 怎么加一篇研究
-以第 04 篇为例，改四处，不用动别的代码。
+以第 05 篇为例（模板文件名还写着 04，复制时改成 05），改四处，不用动别的代码。
 1. `studies/list.js`：在最上面加一项。首页的船、清单和计数会自己更新。
    ```js
-   {id:"04",title:"...",status:"failed",ink:"olive",updated:"1 January 2027",
+   {id:"05",title:"...",status:"failed",ink:"olive",updated:"1 January 2027",
     line:"One sentence about the question.",
-    page:"studies/04.html",plate:"print",print:"img/study-04.webp",
+    page:"studies/05.html",plate:"print",print:"img/study-05.webp",
     art:{by:"Painter",title:"Painting",year:"1700",url:"https://..."}},
    ```
    还在测的写 `status:"progress"`，去掉 `updated`、`page`、`plate`、`print`、`art`，不写任何数字。
-2. 把 `_build/new-study/04.html` 复制到 `studies/`，换掉标题和那句结论。
-3. 把 `_build/new-study/04.js` 复制到 `studies/`，填文字和数字。
-4. 图放 `img/study-04.webp`，单张 600 KB 以内。分享图放 `img/share-04.jpg`，1200 × 630。
+2. 把 `_build/new-study/04.html` 复制成 `studies/05.html`，换掉标题和那句结论。
+3. 把 `_build/new-study/04.js` 复制成 `studies/05.js`，填文字和数字。
+4. 图放 `img/study-05.webp`，单张 600 KB 以内。分享图放 `img/share-05.jpg`，1200 × 630。
 
-每段的 `type` 决定怎么画：`text` 文字，`list` 清单，`bars` 结果对及格线，`strips` 每组参数一条，`ranges` 平均值和范围，`marks` 五条及格线，`shares` 百分之几，`years` 每年一条，`print` 整幅图。照 01 到 03 的数据文件抄格式。
+每段的 `type` 决定怎么画：`text` 文字，`list` 清单，`bars` 结果对及格线，`strips` 每组参数一条，`ranges` 平均值和范围，`marks` 五条及格线，`shares` 百分之几，`years` 每年一条，`print` 整幅图，`race` 一幅画按百分比上色。照 01 到 04 的数据文件抄格式。
 
 最好让研究的真实数据推动画面，像前三篇那样，那就在 `site.js` 的 `FIG` 里加一种新画法，并在页面上写明哪些是真实比例、哪些只是示意。
 
@@ -63,12 +65,12 @@
 4. 至少 30 笔。
 5. 按月收益的 t 值至少 2。
 
-排好的顺序：04 足球比赛价格和交易所赔率，05 预测市场买齐所有结果，06 十个月均线切换。没有结果之前不建页。
+排好的顺序：05 足球比赛价格和交易所赔率，06 预测市场买齐所有结果，07 十个月均线切换。没有结果之前不建页。
 
 ## 怎么换一篇的颜色
-- 改 `studies/list.js` 里那篇的 `ink`。可选 verdigris、ochre、plum、olive、walnut，也可以在同一个文件的 `inks` 里加新的。
+- 改 `studies/list.js` 里那篇的 `ink`。可选 olive、walnut（verdigris、ochre、plum、sea 已经用在 01 到 04），也可以在同一个文件的 `inks` 里加新的。
 - 每个颜色三个值：版画和船帆、纸上的小字和链接、蓝海上的字。小字对纸底的对比度要到 4.5。
-- 不要用红、蓝、黑、灰。红色只给 Not passed 和亏损。
+- 不要用红、黑、灰。红色只给 Not passed 和亏损。蓝色（`sea`）是网站自己的颜色，只给第 04 篇，因为它的小世界是一片蓝海。
 - 图表、链接、船帆、第 02 篇的水、第 03 篇的条都会自己跟着变。第 01 篇水面的颜色在图片里，要跑一次 `_build/scripts/ink.py`，脚本开头的路径先改成你的。
 
 ## 图片和来源
@@ -77,17 +79,17 @@
 | 用在哪 | 文件（在 `img/`） | 来源 |
 |---|---|---|
 | 首页的船和沉船 | `galleon` `wreck` `bare` `boat` `hulk` 各三张 | Hendrick Cornelisz Vroom, A Fleet at Sea, 1614。National Gallery of Art, Washington, 2021.97.1。公有领域。nga.gov/artworks/157388-fleet-sea |
-| 首页和联系页的小船 | `harbour` | 同一幅的一角 |
+| 首页的小船 | `harbour` | 同一幅的一角 |
+| 联系页 | `lady-writing` | Johannes Vermeer, A Lady Writing, c. 1665。National Gallery of Art, Washington, 1962.10.1。美术馆开放数据里标着 openaccess。nga.gov/artworks/46437-lady-writing |
 | 首页远处的城 | `city` | Thomas Cole, View of Florence, 1837。Cleveland Museum of Art, 1961.39。公有领域，页面写着可以复制、修改和分发。clevelandart.org/art/1961.39。窗口很宽时，右边用同一幅画左侧的屋顶镜像接上 |
 | 第 01 篇 | `venice` `venice-s` `share-01` | AI 生成，文件里带 OpenAI 的生成记录 |
 | 第 02 篇 | `town` `town-below` `share-02` | AI 生成，我自己确认的 |
 | 第 03 篇 | `club` `share-03` | George Bellows, Both Members of This Club, 1909。National Gallery of Art, Washington, 1944.13.1。公有领域。nga.gov/artworks/30667-both-members-club |
+| 第 04 篇 | `races-ink` `races-light` `share-04` | Edgar Degas, The Races, 1871–1872。National Gallery of Art, Washington, 1942.9.18。美术馆开放数据里标着 openaccess。nga.gov/artworks/1157-races |
 | 研究方法 | `balance` | Johannes Vermeer, Woman Holding a Balance, c. 1664。National Gallery of Art, Washington, 1942.9.97。公有领域。nga.gov/artworks/1236-woman-holding-balance |
 | 纸纹、图标 | `grain` `mark.svg` | 自己画的 |
 
 船的三张分别是：天上的墨色版，水下的浅色版，帆的形状（颜色由 `home.js` 按研究染上）。`bare` 是没挂帆的船，给 In progress 用；`galleon` 是完整的船，给 Passed 用。
-
-联系页给维米尔的《写信的女子》留了位置：A Lady Writing, c. 1665，National Gallery of Art, Washington, 1962.10.1，nga.gov/artworks/46437-lady-writing。原图到了以后刻成 `img/lady-writing.webp`，照 `contact.html` 里那段注释换上。
 
 第 03 篇两位拳手的明暗单独调过，阴影里那位提亮了，重做时要让两个人都看得清。
 
@@ -97,3 +99,4 @@
 - 第 01 篇：我量化项目里的 dual class 报告，加九家公司的粗扫。
 - 第 02 篇：我写的短线随机性论文。13 行里有 5 行是从图上读的，约 0.1 的误差。合约价格是假设的，页面上写了。
 - 第 03 篇：我量化项目里的 pairs 报告。
+- 第 04 篇：我量化项目里的 longshot 报告和它的结果文件。画面上的百分比是测试期每种结果只算第一次出现、每样买一份，收回的钱除以付出的钱，不扣手续费。约四成那句是半个买卖价差除以差距，是估算。
