@@ -16,7 +16,7 @@
 | 第 04 篇 | `studies/04.html` | The price of a long shot，Not passed |
 | 第 05 篇 | `studies/05.html` | The next candle，Not passed |
 | 第 06 篇 | `studies/06.html` | After the push，Not passed |
-| 小世界 | `worlds/01.html` 到 `06.html` | 每篇一个，在数据文件里用 `world` 指过去，源码不在这个仓库里。从第 05 篇起，先找一幅公有领域的名画，再照画复刻场景，出处写在 `world` 的 `after` 里 |
+| 小世界 | `worlds/01.html` 到 `06.html` | 每篇一个，在数据文件里用 `world` 指过去，源码不在这个仓库里。从第 04 篇起，先找一幅公有领域的名画，再照画复刻场景，出处写在 `world` 的 `after` 里 |
 | 首页的小世界 | `worlds/shore.html` | 岩石海岸，海蓝色，数字来自第 04 篇 |
 
 `site.css`、`site.js` 全站共用，`home.js` 只管首页那片海。`studies/01.js` 到 `06.js` 是每篇的文字和数字。`_build/` 是这份说明、加研究用的空白模板和刻版脚本，不属于网站。脚本开头的路径是做图时那台机器的，用之前改成你的；原图要从下面图片表里的博物馆页面重新下载。
@@ -91,6 +91,7 @@
 | 第 02 篇 | `town` `town-below` `share-02` | AI 生成，我自己确认的 |
 | 第 03 篇 | `club` `share-03` | George Bellows, Both Members of This Club, 1909。National Gallery of Art, Washington, 1944.13.1。公有领域。nga.gov/artworks/30667-both-members-club |
 | 第 04 篇 | `races-ink` `races-light` `share-04` | Edgar Degas, The Races, 1871–1872。National Gallery of Art, Washington, 1942.9.18。美术馆开放数据里标着 openaccess。nga.gov/artworks/1157-races |
+| 第 04 篇小世界 | `worlds/04.html` | 场景照同一幅 Degas, The Races。只照构图重新画，没有用原图 |
 | 第 05 篇 | `candle-dim` `candle-lit` `share-05` | Georges de La Tour, The Repentant Magdalen, c. 1635–1640。National Gallery of Art, Washington, 1974.52.1。美术馆开放数据里标着 openaccess。nga.gov/artworks/54386-repentant-magdalen |
 | 第 05 篇小世界 | `worlds/05.html` | 场景照 François Boucher, The Dovecote, 1758。Saint Louis Art Museum, 75:1937。公有领域。slam.org/collection/objects/33979。只照构图重新画，没有用原图 |
 | 第 06 篇 | `skater` `share-06` | Gilbert Stuart, The Skater, 1782。National Gallery of Art, Washington, 1950.18.1。美术馆开放数据里标着 openaccess。nga.gov/artworks/39729-skater-portrait-william-grant。外套的雾紫刻在图里，换颜色要重跑 `_build/scripts/skater.py` |
