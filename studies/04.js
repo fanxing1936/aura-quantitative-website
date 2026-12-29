@@ -1,7 +1,8 @@
 /* Study 04. Everything its page shows. Percentages and counts only: no holdings, account sizes or personal trades. */
 (AURA.data=AURA.data||{})["04"]={
   answer:"Too high. Outcomes sold for 1 to 8 cents cost 3.98 cents on average and came true 2.9% of the time. Buying them lost money, and betting on the favourites instead didn't make any.",
-  world:{src:"worlds/04.html",title:"A racecourse. Pull to the right and 100 long shots run, backed for the price of 4 wreaths. 3 of them win one."},
+  world:{src:"worlds/04.html",title:"A meadow outside a smoky town. Pull to the right and 100 long shots run, backed for the price of 4 wreaths. 3 of them win one.",
+    after:{by:"Edgar Degas",title:"The Races",year:"1871\u20131872",where:"National Gallery of Art, Washington",url:"https://www.nga.gov/artworks/1157-races"}},
   facts:[["Prices","Real trades on Polymarket"],["Tuned on","January 2024 to June 2025"],["Tested on","July 2025 to October 2026, once"],["Updated","29 December 2026"]],
   sections:[
     /* share of the price won back: one share of every outcome in the band, first time it was seen, test period, before fees */
