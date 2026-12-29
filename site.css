@@ -148,6 +148,13 @@ dl{margin-top:clamp(36px,4vw,60px);display:grid;grid-template-columns:repeat(4,m
 .clinch-fig .steps button{max-width:none}
 .race{--back:100%;position:relative;overflow:hidden;aspect-ratio:1900/902;max-height:min(900px,calc(100svh - 120px));width:100%;background:var(--sheet)}
 .race img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.race .won{position:absolute;inset:0;background:var(--hue);clip-path:inset(0 calc(100% - var(--back)) 0 0);transition:clip-path 1.6s cubic-bezier(.35,.05,.2,1)}
+.glide{--at:50;--zero:30;--foot:15%;position:relative;overflow:hidden;height:clamp(440px,min(56vw,calc(100svh - 215px)),860px);background:var(--sheet) url(img/grain.webp)}
+.glide .ice{position:absolute;left:0;bottom:0;width:100%;height:36%;border-top:1.5px solid #1c1b1a73}.glide .ice path{fill:none;stroke:#1c1b1a;stroke-opacity:.34;stroke-width:1.5}
+.glide .him{position:absolute;bottom:var(--foot);left:calc(var(--at)*1%);height:80%;width:auto;margin-left:calc(80%*0);transform:translateX(-37%);transform-origin:37% 100%;transition:left 2.2s cubic-bezier(.12,.6,.2,1),transform .5s}.glide.back .him{transform:translateX(-37%) scaleX(-1)}
+.glide .trail{position:absolute;bottom:var(--foot);left:calc(min(var(--at),var(--zero))*1%);width:calc(max(var(--at) - var(--zero),var(--zero) - var(--at))*1%);height:11px;margin-bottom:-4px;background:linear-gradient(var(--hue) 0 3px,#0000 3px 7px,var(--hue) 7px 10px,#0000 10px);transition:left 2.2s cubic-bezier(.12,.6,.2,1),width 2.2s cubic-bezier(.12,.6,.2,1)}
+.glide .from{position:absolute;bottom:calc(var(--foot) - 16px);left:calc(var(--zero)*1%);height:34px;border-left:2px solid var(--ink)}
+.glide .rule{position:absolute;left:0;right:0;bottom:calc(var(--foot) - 48px)}.glide .rule b{position:absolute;transform:translateX(-50%);font:600 15px/1 Hanken,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.pic.glide{height:clamp(260px,31vw,430px);background:var(--sheet) url(img/grain.webp)}.home .pic.glide{height:clamp(220px,22vw,310px)}.print .pic.glide{background:var(--sheet) url(img/grain.webp)}.pic.glide{--foot:9%}.pic.glide .him{height:86%}
 @property --reach{syntax:"<number>";inherits:true;initial-value:30}
 .candle{--reach:30;position:relative;overflow:hidden;aspect-ratio:1900/1088;max-height:min(900px,calc(100svh - 215px));width:100%;background:var(--ink);transition:--reach 1.6s cubic-bezier(.35,.05,.2,1)}
 .candle .room{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1900/1088;transform:translateY(-50.4%);container-type:inline-size}.candle img{position:absolute;inset:0;width:100%;height:100%}.candle .room>img{opacity:.34}
@@ -191,6 +198,7 @@ cite{font-style:italic}
  .ranges>div,.shares>div,.held>div{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}.ranges span,.shares span,.held h3{grid-area:1/1/2/2}.ranges b,.shares b,.held b{grid-area:1/2/2/3}.ranges i,.shares i,.held p{grid-area:2/1/3/3}.ranges i{height:26px}.shares i{margin-top:12px}
  .ranges .ticks{padding-top:0}.ranges .ticks b{display:none}.play{flex-direction:column;align-items:flex-start}.play div{width:100%}.play button{flex:1;min-width:0}.turn{gap:14px;font-size:16px}
  .title .top{display:block}.title .stamp{margin:26px 0 0 6px}
+ .glide:not(.pic){height:400px;--foot:17%}.glide:not(.pic) .him{height:70%}.glide .rule b{font-size:12.5px}
  .candle:not(.pic){aspect-ratio:auto;height:320px}.candle:not(.pic) .room{top:0;width:auto;height:100%;min-width:100%;transform:translateX(-13%)}
  .race{aspect-ratio:auto;height:310px}.race img,.pic.race img{object-position:73% 100%}
  .dial{gap:14px;padding-block:22px}.dial .lead{max-width:none}
@@ -211,7 +219,7 @@ cite{font-style:italic}
  .tag{top:calc(26px + var(--h)*.5);font-size:16px}.tag.a{right:calc(50% + 18px)}.tag.b{left:calc(50% + 18px)}
  .read{align-items:center}.read span{display:block;margin:0}.read p{line-height:1.35}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tide *,.clinch i,.race .won,.candle{transition:none!important;animation:none!important}.cut{transition:none}.fleet .bob,.fleet .go img,.fleet .go .sail{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tide *,.clinch i,.race .won,.candle,.glide *{transition:none!important;animation:none!important}.cut{transition:none}.fleet .bob,.fleet .go img,.fleet .go .sail{animation:none}}
 /* a study's small world: 3 by 2, with 100px under it for the caption */
 .world{max-width:1320px;margin:clamp(20px,3vw,44px) auto 0}.world .frame{position:relative;padding-bottom:calc(66.67% + 100px)}
 .world iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:none}.world .credit{padding-top:0;text-align:center}

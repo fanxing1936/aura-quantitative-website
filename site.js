@@ -63,6 +63,9 @@ if(hero&&A.gap){
 /* a lake town: a gauge from 50% up, and water that stands at --lv points above it */
 const swell=(k,h)=>{let d='M0 20';for(let x=0;x<=2400;x+=20)d+=`L${x} ${(7+h*(Math.sin(x/1200*2*Math.PI*k)+.45*Math.sin(x/1200*2*Math.PI*(k*2+3)+1))).toFixed(1)}`;return d+'L2400 20Z'};
 const tideParts=()=>`<img class="hall" src="${root}img/town.webp" alt=""><div class="sea"><svg class="swell far" viewBox="0 0 2400 20" width="2400" height="20" aria-hidden="true"><path d="${swell(5,3.6)}"/></svg><div class="under"><img src="${root}img/town-below.webp" alt=""></div><svg class="swell" viewBox="0 0 2400 20" width="2400" height="20" aria-hidden="true"><path d="${swell(4,3.2)}"/></svg></div>`;
+/* Stuart's skater on bare ice. He stands --at percent of the way across, --zero is where the push ended */
+const ice=(()=>{let d='',s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<150;i++){const y=6+Math.pow(r(),1.5)*330,l=(14+r()*70)*(.5+y/300),x=r()*2000-30;d+=`M${x.toFixed(0)} ${y.toFixed(0)}q${(l/2).toFixed(0)} ${(-1-r()*2).toFixed(1)} ${l.toFixed(0)} 0`}return d})();
+const glideParts=()=>`<svg class="ice" viewBox="0 0 1900 340" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${ice}"/></svg><i class="trail"></i><i class="from"></i><img class="him" src="${root}img/skater.webp" alt="">`;
 /* La Tour's candle: the room in the dark, and over it the part the light reaches, --reach percent of the width */
 const candleParts=()=>`<div class="room"><img src="${root}img/candle-dim.webp" alt=""><div class="lit"><img src="${root}img/candle-lit.webp" alt=""></div></div>`;
 /* Degas's race meeting printed twice: ink on paper, and over it cream on the study's colour, --back percent of the way across */
@@ -98,13 +101,13 @@ const FIG={
   /* every version of a rule as one mark */
   strips(el,f){
     const mid=v=>{const a=[...v].sort((p,q)=>p-q),k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
-    el.className='runs';el.innerHTML=f.rows.map(r=>row(r,'strip',`${r.values.length} versions, ${r.values.filter(v=>v>0).length} above zero, middle one ${num(mid(r.values),1)}${f.unit}`)).join('')+`<div class="run axis"><div class="say"><p>${esc(f.note)}</p></div><svg aria-hidden="true"></svg></div>`;
+    el.className='runs';el.innerHTML=f.rows.map(r=>row(r,'strip',`${r.values.length} ${r.what||'versions'}, ${r.values.filter(v=>v>0).length} above zero, middle one ${num(mid(r.values),f.digits||1)}${f.unit}`)).join('')+`<div class="run axis"><div class="say"><p>${esc(f.note)}</p></div><svg aria-hidden="true"></svg></div>`;
     all('svg',el).forEach((svg,i)=>fit(svg,s=>{
       const [w,h]=box(s),x=v=>(v-f.from)/(f.to-f.from)*w,r=f.rows[i];
       if(!r){s.innerHTML=f.ticks.map(v=>`<text x="${x(v)}" y="16" text-anchor="middle">${v<0?'−'+-v:v}${f.unit}</text>`).join('');return}
       const m=mid(r.values);
       s.innerHTML=zero(x(0),h)+r.values.map(q=>`<line x1="${x(q)}" x2="${x(q)}" y1="${h*.36}" y2="${h}" style="stroke:${q<0?'#1c1b1a':'var(--hue)'}" stroke-width="${w<420?2.5:3.5}" stroke-opacity="${q<0?.3:.95}"/>`).join('')+
-        `<text x="${x(m)}" y="${h*.36-11}" text-anchor="middle" style="font-size:${w<420?17:20}px;font-weight:600;fill:#1c1b1a">${num(m,1)}${f.unit}</text>`;
+        `<text x="${x(m)}" y="${h*.36-11}" text-anchor="middle" style="font-size:${w<420?17:20}px;font-weight:600;fill:#1c1b1a">${num(m,f.digits||1)}${f.unit}</text>`;
     }));
   },
   /* where each pair stands between the two lines that would trigger a trade */
@@ -133,6 +136,13 @@ const FIG={
     el.innerHTML=`<div class="race" role="img">${raceParts()}</div><div class="dial"><div><p class="turn" aria-live="polite"><b></b> <span></span></p></div><div><p class="lead">${esc(f.text)}</p><div class="steps" role="group" aria-label="Price band">${f.data.map(([n])=>`<button type="button">${esc(n)}</button>`).join('')}</div></div></div>`;
     const pic=$('.race',el),go=i=>{const [,v,say]=f.data[i];pic.style.setProperty('--back',v+'%');pic.setAttribute('aria-label',`Jockeys waiting before a race, with one rider off to the right. ${v}% of the picture is coloured in.`);$('.turn b',el).textContent=v+'%';$('.turn span',el).textContent=`of the price came back on outcomes sold for ${say}`;all('button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
     let touched=false;all('button',el).forEach((b,i)=>b.addEventListener('click',()=>{touched=true;go(i)}));go(f.start);if(!still){pic.style.setProperty('--back','100%');seen(pic,()=>touched||go(f.start))}
+  },
+  /* a skater who glides as far as the average trade went */
+  glide(el,f){
+    const X=v=>((v-f.from)/(f.to-f.from)*100).toFixed(2);el.className='glide-fig';
+    el.innerHTML=`<div class="glide" role="img" style="--zero:${X(0)};--at:${X(0)}">${glideParts()}<div class="rule" aria-hidden="true">${f.ticks.map(t=>`<b style="left:${X(t)}%">${t<0?'−'+-t:t}%</b>`).join('')}</div></div><div class="dial"><div><p class="turn" aria-live="polite"><b></b> <span></span></p></div><div><p class="lead">${esc(f.text)}</p><div class="steps" role="group" aria-label="Which stocks">${f.data.map(([n])=>`<button type="button">${esc(n)}</button>`).join('')}</div></div></div>`;
+    const pic=$('.glide',el),go=i=>{const [,v,say]=f.data[i];pic.style.setProperty('--at',X(v));pic.classList.toggle('back',v<0);pic.setAttribute('aria-label',`A man in a dark coat skates with folded arms. He has come to a stop at ${num(v,2)}%.`);$('.turn b',el).textContent=num(v,2)+'%';$('.turn span',el).textContent=say;all('button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+    let touched=false;all('button',el).forEach((b,i)=>b.addEventListener('click',()=>{touched=true;go(i)}));go(f.start);if(!still){pic.style.setProperty('--at',X(0));seen(pic,()=>touched||go(f.start))}
   },
   /* the wider the forecast, the further the candle lights the room */
   candle(el,f){
@@ -168,7 +178,7 @@ const world=w=>`<section class="world"><div class="frame"><iframe src="${root+w.
 all('[data-study]').forEach(page=>{
   const S=A.data[page.dataset.study],c=A.studies.find(s=>s.id===page.dataset.study);page.closest('main').style.cssText+=inks(c);
   page.innerHTML=`<section class="band title"><div class="top"><div><p class="plate">Study ${c.id}</p>${S.ask?`<h2>${esc(S.ask)}</h2>`:`<h1>${esc(c.title)}</h1>`}<p class="answer">${esc(S.answer)}</p></div>${stamp(c.status)}</div><dl>${S.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>${S.world?world(S.world):''}`+
-    S.sections.map((s,i)=>(s.type==='tide'||s.type==='clinch'||s.type==='race'||s.type==='candle'||s.type==='print')?`<section class="wide"><div data-section="${i}"></div>${c.art?credit(c.art):''}</section>`:`<section class="band sec s-${s.type}"><div class="cols"><h2>${esc(s.title)}</h2><div>${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${s.type==='list'?`<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></div>${FIG[s.type]?`<div data-section="${i}"></div>`:''}</section>`).join('')+
+    S.sections.map((s,i)=>(s.type==='tide'||s.type==='clinch'||s.type==='race'||s.type==='candle'||s.type==='glide'||s.type==='print')?`<section class="wide"><div data-section="${i}"></div>${c.art?credit(c.art):''}</section>`:`<section class="band sec s-${s.type}"><div class="cols"><h2>${esc(s.title)}</h2><div>${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${s.type==='list'?`<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></div>${FIG[s.type]?`<div data-section="${i}"></div>`:''}</section>`).join('')+
     `<section class="band ask"><p>Want the results or the code behind this study? <a href="${link('contact.html')}">Write to me</a>.</p><p><a href="${link('folio.html')}">Back to the folio</a></p></section>`;
   all('[data-section]',page).forEach(el=>{const s=S.sections[el.dataset.section];FIG[s.type](el,s)});
 });
@@ -178,7 +188,7 @@ all('[data-figure]').forEach(el=>{const [id,type]=el.dataset.figure.split(' '),s
 /* ---------- the folio ---------- */
 const print=(s,big)=>{
   const pic=s.plate==='torn'?`<div class="pic" data-torn style="--art:url('${new URL(root+s.print,document.baseURI).href}')"><div class="cut l"></div><div class="cut r"></div></div>`:
-    s.plate==='tide'?`<div class="pic tide" style="--lv:${(s.level-50).toFixed(2)}">${tideParts()}</div>`:s.plate==='clinch'?'<div class="pic clinch" data-clinch></div>':s.plate==='race'?`<div class="pic race" style="--back:${s.back}%">${raceParts()}</div>`:s.plate==='candle'?`<div class="pic candle" style="--reach:${s.reach}">${candleParts()}</div>`:s.plate==='print'?`<div class="pic"><img class="whole" src="${root+s.print}" alt=""></div>`:'<div class="pic"><p>Nothing printed yet</p></div>';
+    s.plate==='tide'?`<div class="pic tide" style="--lv:${(s.level-50).toFixed(2)}">${tideParts()}</div>`:s.plate==='clinch'?'<div class="pic clinch" data-clinch></div>':s.plate==='race'?`<div class="pic race" style="--back:${s.back}%">${raceParts()}</div>`:s.plate==='candle'?`<div class="pic candle" style="--reach:${s.reach}">${candleParts()}</div>`:s.plate==='glide'?`<div class="pic glide" style="--zero:44;--at:${s.at}">${glideParts()}</div>`:s.plate==='print'?`<div class="pic"><img class="whole" src="${root+s.print}" alt=""></div>`:'<div class="pic"><p>Nothing printed yet</p></div>';
   const cap=big?`<div class="cap"><p class="plate">Study ${s.id}</p><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p>${stamp(s.status)}<p class="date">${s.updated?'Updated '+esc(s.updated):'No numbers until it\'s done'}</p></div>`:`<div class="cap"><p class="plate">Study ${s.id}</p><h3>${esc(s.title)}</h3><p>${STATUS[s.status]}. ${esc(s.line)}</p></div>`;
   return s.page?`<a class="print" style="${inks(s)}" href="${link(s.page)}">${pic}${cap}</a>`:`<div class="print${s.plate?'':' empty'}" style="${inks(s)}">${pic}${cap}</div>`;
 };

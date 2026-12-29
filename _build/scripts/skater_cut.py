@@ -1,0 +1,8 @@
+# Finds the skater in the painting for skater.py
+import cv2,numpy as np
+im=cv2.imread('skater.jpg'); k=im.shape[1]/455; s=cv2.resize(im,(910,round(im.shape[0]*910/im.shape[1])),interpolation=cv2.INTER_AREA)
+P=[(160,150),(178,138),(200,132),(235,132),(255,150),(280,170),(272,186),(262,192),(262,205),(290,225),(308,270),(306,310),(290,345),(302,440),(300,520),(290,532),(300,560),(338,592),(334,620),(318,668),(296,662),(298,628),(275,600),(262,590),(252,620),(240,680),(226,700),(222,728),(200,736),(190,712),(204,676),(210,600),(212,555),(170,520),(138,512),(150,450),(146,400),(158,345),(130,310),(130,280),(150,225),(186,205),(186,185),(170,178)]
+m=np.full(s.shape[:2],cv2.GC_BGD,np.uint8); q=np.array(P,np.float32)*2; c=q.mean(0); big=np.zeros_like(m); cv2.fillPoly(big,[q.astype(np.int32)],1); wide=cv2.dilate(big,np.ones((27,27))); core=cv2.erode(big,np.ones((31,31))); m[wide>0]=cv2.GC_PR_BGD; m[big>0]=cv2.GC_PR_FGD; m[core>0]=cv2.GC_FGD
+for G in ([(196,862),(268,905),(262,985),(240,1012),(222,985)],[(332,962),(346,930),(424,1036),(414,1092),(326,1036)],[(302,1050),(332,1040),(296,1168),(276,1180)],[(196,196),(222,222),(222,252),(176,276),(150,282)],[(326,196),(346,186),(338,250),(322,240)]): cv2.fillPoly(m,[np.array(G,np.int32)+180],cv2.GC_BGD)
+cv2.grabCut(s,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK); f=((m==1)|(m==3)).astype(np.uint8); f=cv2.morphologyEx(f,cv2.MORPH_OPEN,np.ones((3,3))); n,l,st,_=cv2.connectedComponentsWithStats(f); f=(l==1+st[1:,4].argmax()).astype(np.uint8); f=cv2.morphologyEx(f,cv2.MORPH_CLOSE,np.ones((3,3)))
+np.save('mask.npy',f); o=s.copy(); o[f==0]=(o[f==0]*.25+190).clip(0,255); cv2.imwrite('v.png',o[180:1500,180:740])
