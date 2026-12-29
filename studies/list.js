@@ -1,7 +1,7 @@
 /* Every study, newest first. The home page and the folio are drawn from this list.
    status: "passed", "marginal", "failed" or "progress".
    plate: how the picture is printed. "torn" is one image pulled apart, "tide" is a town where the water rises to "level",
-   "clinch" is one image cut into a strip for every trade, "race" is one image coloured as far across as "back" percent, "candle" is one image lit as far as "reach" percent of its width,
+   "clinch" is one image cut into a strip for every trade, "race" is one image coloured as far across as "back" percent, "candle" is one image lit as far as "reach" percent of its width, "glide" is a skater who came to a stop "at" percent of the way across,
    "print" is a plain picture: put its file in print:"img/...". Leave out page and plate until there is something to show.
    art: the painting the picture starts from. Its credit is printed on the study's page. Only use paintings that a
    museum's own page marks as public domain. Write art:{ai:true} for a picture made with AI, and the page says so.
@@ -13,8 +13,13 @@ window.AURA={inks:{
   ochre:    ["#cf8c1c","#855400","#efb74a"],
   plum:     ["#87457f","#6f2f68","#cf97c9"],
   olive:    ["#7f8a2a","#565f12","#bfca62"],
-  walnut:   ["#8a5a35","#6b4122","#cfa079"]
+  walnut:   ["#8a5a35","#6b4122","#cfa079"],
+  heather:  ["#7466a6","#55488a","#bdb2e6"]
 },studies:[
+  {id:"06",title:"After the push",status:"failed",ink:"heather",updated:"30 December 2026",
+   line:"When a company's results send its price up or down, does it keep going the same way?",
+   page:"studies/06.html",plate:"glide",at:49.4,
+   art:{by:"Gilbert Stuart",title:"The Skater",year:"1782",url:"https://www.nga.gov/artworks/39729-skater-portrait-william-grant"}},
   {id:"05",title:"The next candle",status:"failed",ink:"walnut",updated:"30 December 2026",
    line:"Can the last two candles on a price chart tell you which way the next one goes, or only how far?",
    page:"studies/05.html",plate:"candle",reach:40,
