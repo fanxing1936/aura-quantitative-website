@@ -63,6 +63,8 @@ if(hero&&A.gap){
 /* a lake town: a gauge from 50% up, and water that stands at --lv points above it */
 const swell=(k,h)=>{let d='M0 20';for(let x=0;x<=2400;x+=20)d+=`L${x} ${(7+h*(Math.sin(x/1200*2*Math.PI*k)+.45*Math.sin(x/1200*2*Math.PI*(k*2+3)+1))).toFixed(1)}`;return d+'L2400 20Z'};
 const tideParts=()=>`<img class="hall" src="${root}img/town.webp" alt=""><div class="sea"><svg class="swell far" viewBox="0 0 2400 20" width="2400" height="20" aria-hidden="true"><path d="${swell(5,3.6)}"/></svg><div class="under"><img src="${root}img/town-below.webp" alt=""></div><svg class="swell" viewBox="0 0 2400 20" width="2400" height="20" aria-hidden="true"><path d="${swell(4,3.2)}"/></svg></div>`;
+/* La Tour's candle: the room in the dark, and over it the part the light reaches, --reach percent of the width */
+const candleParts=()=>`<div class="room"><img src="${root}img/candle-dim.webp" alt=""><div class="lit"><img src="${root}img/candle-lit.webp" alt=""></div></div>`;
 /* Degas's race meeting printed twice: ink on paper, and over it cream on the study's colour, --back percent of the way across */
 const raceParts=()=>`<img src="${root}img/races-ink.webp" alt=""><div class="won"><img src="${root}img/races-light.webp" alt=""></div>`;
 /* Bellows's two men, cut into one strip for every trade. The ones that came back together stay in line and in the study's ink */
@@ -132,6 +134,13 @@ const FIG={
     const pic=$('.race',el),go=i=>{const [,v,say]=f.data[i];pic.style.setProperty('--back',v+'%');pic.setAttribute('aria-label',`Jockeys waiting before a race, with one rider off to the right. ${v}% of the picture is coloured in.`);$('.turn b',el).textContent=v+'%';$('.turn span',el).textContent=`of the price came back on outcomes sold for ${say}`;all('button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
     let touched=false;all('button',el).forEach((b,i)=>b.addEventListener('click',()=>{touched=true;go(i)}));go(f.start);if(!still){pic.style.setProperty('--back','100%');seen(pic,()=>touched||go(f.start))}
   },
+  /* the wider the forecast, the further the candle lights the room */
+  candle(el,f){
+    el.className='candle-fig';const far=Math.max(...f.data.map(d=>d[1]));
+    el.innerHTML=`<div class="candle" role="img">${candleParts()}</div><div class="dial"><div><p class="turn" aria-live="polite"><b></b> <span></span></p></div><div><p class="lead">${esc(f.text)}</p><div class="steps" role="group" aria-label="From calm to wild">${f.data.map(([n])=>`<button type="button">${esc(n)}</button>`).join('')}</div></div></div>`;
+    const pic=$('.candle',el),go=i=>{const [,v,inside,who]=f.data[i];pic.style.setProperty('--reach',(v/far*62).toFixed(1));pic.setAttribute('aria-label',`A woman sits by a candle in the dark. Its light reaches ${v===far?'across the whole room':'only part of the room'}.`);$('.turn b',el).textContent='±'+v.toFixed(1)+'%';$('.turn span',el).textContent=`was the forecast for ${who}. ${inside}% of days ended inside it`;all('button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+    let touched=false;all('button',el).forEach((b,i)=>b.addEventListener('click',()=>{touched=true;go(i)}));go(f.start);if(!still){pic.style.setProperty('--reach','4');seen(pic,()=>touched||go(f.start))}
+  },
   /* an average and its range on every line, in groups */
   ranges(el,f){
     const X=v=>((v-f.from)/(f.to-f.from)*100).toFixed(2)+'%',W=(a,b)=>((b-a)/(f.to-f.from)*100).toFixed(2)+'%';
@@ -153,13 +162,13 @@ const FIG={
 };
 
 /* ---------- a study's small world, a page of its own set into this one ---------- */
-const world=w=>`<section class="world"><div class="frame"><iframe src="${root+w.src}" title="${esc(w.title)}" loading="lazy"></iframe></div><p class="credit">Drawn in code, made with AI.</p></section>`;
+const world=w=>`<section class="world"><div class="frame"><iframe src="${root+w.src}" title="${esc(w.title)}" loading="lazy"></iframe></div><p class="credit">${w.after?`The scene is after <a target="_blank" rel="noopener" href="${esc(w.after.url)}"><cite>${esc(w.after.title)}</cite></a> by ${esc(w.after.by)}, ${esc(w.after.year)}. ${esc(w.after.where)}. `:''}Drawn in code, made with AI.</p></section>`;
 
 /* ---------- the study page, drawn from its data file ---------- */
 all('[data-study]').forEach(page=>{
   const S=A.data[page.dataset.study],c=A.studies.find(s=>s.id===page.dataset.study);page.closest('main').style.cssText+=inks(c);
   page.innerHTML=`<section class="band title"><div class="top"><div><p class="plate">Study ${c.id}</p>${S.ask?`<h2>${esc(S.ask)}</h2>`:`<h1>${esc(c.title)}</h1>`}<p class="answer">${esc(S.answer)}</p></div>${stamp(c.status)}</div><dl>${S.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>${S.world?world(S.world):''}`+
-    S.sections.map((s,i)=>(s.type==='tide'||s.type==='clinch'||s.type==='race'||s.type==='print')?`<section class="wide"><div data-section="${i}"></div>${c.art?credit(c.art):''}</section>`:`<section class="band sec s-${s.type}"><div class="cols"><h2>${esc(s.title)}</h2><div>${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${s.type==='list'?`<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></div>${FIG[s.type]?`<div data-section="${i}"></div>`:''}</section>`).join('')+
+    S.sections.map((s,i)=>(s.type==='tide'||s.type==='clinch'||s.type==='race'||s.type==='candle'||s.type==='print')?`<section class="wide"><div data-section="${i}"></div>${c.art?credit(c.art):''}</section>`:`<section class="band sec s-${s.type}"><div class="cols"><h2>${esc(s.title)}</h2><div>${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${s.type==='list'?`<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></div>${FIG[s.type]?`<div data-section="${i}"></div>`:''}</section>`).join('')+
     `<section class="band ask"><p>Want the results or the code behind this study? <a href="${link('contact.html')}">Write to me</a>.</p><p><a href="${link('folio.html')}">Back to the folio</a></p></section>`;
   all('[data-section]',page).forEach(el=>{const s=S.sections[el.dataset.section];FIG[s.type](el,s)});
 });
@@ -169,7 +178,7 @@ all('[data-figure]').forEach(el=>{const [id,type]=el.dataset.figure.split(' '),s
 /* ---------- the folio ---------- */
 const print=(s,big)=>{
   const pic=s.plate==='torn'?`<div class="pic" data-torn style="--art:url('${new URL(root+s.print,document.baseURI).href}')"><div class="cut l"></div><div class="cut r"></div></div>`:
-    s.plate==='tide'?`<div class="pic tide" style="--lv:${(s.level-50).toFixed(2)}">${tideParts()}</div>`:s.plate==='clinch'?'<div class="pic clinch" data-clinch></div>':s.plate==='race'?`<div class="pic race" style="--back:${s.back}%">${raceParts()}</div>`:s.plate==='print'?`<div class="pic"><img class="whole" src="${root+s.print}" alt=""></div>`:'<div class="pic"><p>Nothing printed yet</p></div>';
+    s.plate==='tide'?`<div class="pic tide" style="--lv:${(s.level-50).toFixed(2)}">${tideParts()}</div>`:s.plate==='clinch'?'<div class="pic clinch" data-clinch></div>':s.plate==='race'?`<div class="pic race" style="--back:${s.back}%">${raceParts()}</div>`:s.plate==='candle'?`<div class="pic candle" style="--reach:${s.reach}">${candleParts()}</div>`:s.plate==='print'?`<div class="pic"><img class="whole" src="${root+s.print}" alt=""></div>`:'<div class="pic"><p>Nothing printed yet</p></div>';
   const cap=big?`<div class="cap"><p class="plate">Study ${s.id}</p><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p>${stamp(s.status)}<p class="date">${s.updated?'Updated '+esc(s.updated):'No numbers until it\'s done'}</p></div>`:`<div class="cap"><p class="plate">Study ${s.id}</p><h3>${esc(s.title)}</h3><p>${STATUS[s.status]}. ${esc(s.line)}</p></div>`;
   return s.page?`<a class="print" style="${inks(s)}" href="${link(s.page)}">${pic}${cap}</a>`:`<div class="print${s.plate?'':' empty'}" style="${inks(s)}">${pic}${cap}</div>`;
 };

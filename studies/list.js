@@ -1,7 +1,7 @@
 /* Every study, newest first. The home page and the folio are drawn from this list.
    status: "passed", "marginal", "failed" or "progress".
    plate: how the picture is printed. "torn" is one image pulled apart, "tide" is a town where the water rises to "level",
-   "clinch" is one image cut into a strip for every trade, "race" is one image coloured as far across as "back" percent,
+   "clinch" is one image cut into a strip for every trade, "race" is one image coloured as far across as "back" percent, "candle" is one image lit as far as "reach" percent of its width,
    "print" is a plain picture: put its file in print:"img/...". Leave out page and plate until there is something to show.
    art: the painting the picture starts from. Its credit is printed on the study's page. Only use paintings that a
    museum's own page marks as public domain. Write art:{ai:true} for a picture made with AI, and the page says so.
@@ -15,6 +15,10 @@ window.AURA={inks:{
   olive:    ["#7f8a2a","#565f12","#bfca62"],
   walnut:   ["#8a5a35","#6b4122","#cfa079"]
 },studies:[
+  {id:"05",title:"The next candle",status:"failed",ink:"walnut",updated:"30 December 2026",
+   line:"Can the last two candles on a price chart tell you which way the next one goes, or only how far?",
+   page:"studies/05.html",plate:"candle",reach:40,
+   art:{by:"Georges de La Tour",title:"The Repentant Magdalen",year:"c. 1635\u20131640",url:"https://www.nga.gov/artworks/54386-repentant-magdalen"}},
   {id:"04",title:"The price of a long shot",status:"failed",ink:"olive",updated:"29 December 2026",
    line:"On a prediction market, does an outcome that costs 4 cents come true 4% of the time?",
    page:"studies/04.html",plate:"race",back:73.5,
