@@ -1,6 +1,7 @@
 /* Study 03. Everything its page shows. Percentages and counts only, no share prices. */
 (AURA.data=AURA.data||{})["03"]={
   answer:"No. A company that falls behind its near twin doesn't tend to catch up. The trade lost money in every one of the six test years.",
+  world:{src:"worlds/03.html",title:"An old canal town. Draw your hand across it and 22 of its 214 windows light up."},
   facts:[["Prices","Daily, stocks in the S&P 500 at the time"],["Tuned on","2017 to 2020"],["Tested on","2021 to 2026, once"],["Updated","28 December 2026"]],
   sections:[
     {type:"clinch",title:"",back:22,of:214,

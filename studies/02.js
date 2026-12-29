@@ -2,6 +2,7 @@
    In "ranges", eight of the thirteen rows come from the paper's table and five were read off its chart to about 0.1. */
 (AURA.data=AURA.data||{})["02"]={
   answer:"Almost a coin flip. Very short moves turn back a little more often than they carry on, but only 3 of 13 ways to bet on that clearly beat the fees, and that is at contract prices I had to assume.",
+  world:{src:"worlds/02.html",title:"A river village. Push the river down and the wall shows a waterline at 52.9%, just above half."},
   facts:[["Prices","S&P 500 by the minute, 1,919 days"],["Tuned on","2010 to 2015"],["Tested on","2016 to 2018"],["Updated","28 December 2026"]],
   sections:[
     {type:"tide",title:"",start:3,
