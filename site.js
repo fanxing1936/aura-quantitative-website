@@ -143,10 +143,13 @@ const FIG={
   }
 };
 
+/* ---------- a study's small world, a page of its own set into this one ---------- */
+const world=w=>`<section class="world"><div class="frame"><iframe src="${root+w.src}" title="${esc(w.title)}" loading="lazy"></iframe></div><p class="credit">Drawn in code, made with AI.</p></section>`;
+
 /* ---------- the study page, drawn from its data file ---------- */
 all('[data-study]').forEach(page=>{
   const S=A.data[page.dataset.study],c=A.studies.find(s=>s.id===page.dataset.study);page.closest('main').style.cssText+=inks(c);
-  page.innerHTML=`<section class="band title"><div class="top"><div><p class="plate">Study ${c.id}</p>${S.ask?`<h2>${esc(S.ask)}</h2>`:`<h1>${esc(c.title)}</h1>`}<p class="answer">${esc(S.answer)}</p></div>${stamp(c.status)}</div><dl>${S.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`+
+  page.innerHTML=`<section class="band title"><div class="top"><div><p class="plate">Study ${c.id}</p>${S.ask?`<h2>${esc(S.ask)}</h2>`:`<h1>${esc(c.title)}</h1>`}<p class="answer">${esc(S.answer)}</p></div>${stamp(c.status)}</div><dl>${S.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>${S.world?world(S.world):''}`+
     S.sections.map((s,i)=>(s.type==='tide'||s.type==='clinch'||s.type==='print')?`<section class="wide"><div data-section="${i}"></div>${c.art?credit(c.art):''}</section>`:`<section class="band sec s-${s.type}"><div class="cols"><h2>${esc(s.title)}</h2><div>${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${s.type==='list'?`<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></div>${FIG[s.type]?`<div data-section="${i}"></div>`:''}</section>`).join('')+
     `<section class="band ask"><p>Want the results or the code behind this study? <a href="${link('contact.html')}">Write to me</a>.</p><p><a href="${link('folio.html')}">Back to the folio</a></p></section>`;
   all('[data-section]',page).forEach(el=>{const s=S.sections[el.dataset.section];FIG[s.type](el,s)});

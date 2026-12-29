@@ -4,6 +4,7 @@ AURA.gap={start:"2015-01-02",last:"2026-12-24",weekly:[1.18,1.19,0.74,0.65,0.84,
 (AURA.data=AURA.data||{})["01"]={
   ask:"Can you trade the gap?",
   answer:"No. The gap moves, but nothing forces it to close, and the costs eat most of what is left.",
+  world:{src:"worlds/01.html",title:"A canal in Venice with two gondolas. Pull them apart and 16 coins show: $10,000 made $16 a year after costs."},
   facts:[["Prices","January 2016 to December 2026"],["Tuned on","2016 to 2020"],["Tested on","2021 to 2026, once"],["Updated","28 December 2026"]],
   sections:[
     {type:"text",title:"The idea",body:[

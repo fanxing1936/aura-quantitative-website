@@ -202,3 +202,6 @@ cite{font-style:italic}
  .read{align-items:center}.read span{display:block;margin:0}.read p{line-height:1.35}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tide *,.clinch i{transition:none!important;animation:none!important}.cut{transition:none}.fleet .bob,.fleet .go img,.fleet .go .sail{animation:none}}
+/* a study's small world: 3 by 2, with 100px under it for the caption */
+.world{max-width:1320px;margin:clamp(20px,3vw,44px) auto 0}.world .frame{position:relative;padding-bottom:calc(66.67% + 100px)}
+.world iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:none}.world .credit{padding-top:0;text-align:center}
