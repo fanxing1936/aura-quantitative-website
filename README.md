@@ -19,7 +19,7 @@ Download the repository and open `index.html`. It is plain HTML, CSS and JavaScr
 
 - `studies/list.js`: every study. The home page and the folio are drawn from it.
 - `studies/01.js` to `04.js`: the words and numbers of each study. No share prices, only percentages and counts.
-- `worlds/`: the small world on each study's page, one file each, drawn in code.
+- `worlds/`: the small world on each study's page and the rocky shore on the home page, one file each, drawn in code.
 - `site.css`, `site.js`: shared by every page. `home.js` draws the sea on the home page.
 - `_build/`: the brief (in Chinese), a blank study to copy, and the scripts behind the prints. Not part of the site.
 
