@@ -14,6 +14,7 @@
 | 第 03 篇 | `studies/03.html` | Two companies, one trade，Not passed |
 | 第 04 篇 | `studies/04.html` | The price of a long shot，Not passed |
 | 小世界 | `worlds/01.html` 到 `04.html` | 每篇一个，在数据文件里用 `world` 指过去，源码不在这个仓库里 |
+| 首页的小世界 | `worlds/shore.html` | 岩石海岸，海蓝色，数字来自第 04 篇 |
 
 `site.css`、`site.js` 全站共用，`home.js` 只管首页那片海。`studies/01.js` 到 `04.js` 是每篇的文字和数字。`_build/` 是这份说明、加研究用的空白模板和刻版脚本，不属于网站。脚本开头的路径是做图时那台机器的，用之前改成你的；原图要从下面图片表里的博物馆页面重新下载。
 
@@ -68,9 +69,9 @@
 排好的顺序：05 足球比赛价格和交易所赔率，06 预测市场买齐所有结果，07 十个月均线切换。没有结果之前不建页。
 
 ## 怎么换一篇的颜色
-- 改 `studies/list.js` 里那篇的 `ink`。可选 olive、walnut（verdigris、ochre、plum、sea 已经用在 01 到 04），也可以在同一个文件的 `inks` 里加新的。
+- 改 `studies/list.js` 里那篇的 `ink`。可选 walnut（verdigris、ochre、plum、olive 已经用在 01 到 04），也可以在同一个文件的 `inks` 里加新的。
 - 每个颜色三个值：版画和船帆、纸上的小字和链接、蓝海上的字。小字对纸底的对比度要到 4.5。
-- 不要用红、黑、灰。红色只给 Not passed 和亏损。蓝色（`sea`）是网站自己的颜色，只给第 04 篇，因为它的小世界是一片蓝海。
+- 不要用红、蓝、黑、灰。红色只给 Not passed 和亏损，蓝色是网站自己的颜色。
 - 图表、链接、船帆、第 02 篇的水、第 03 篇的条都会自己跟着变。第 01 篇水面的颜色在图片里，要跑一次 `_build/scripts/ink.py`，脚本开头的路径先改成你的。
 
 ## 图片和来源

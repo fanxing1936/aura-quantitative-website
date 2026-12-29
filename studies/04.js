@@ -1,12 +1,12 @@
 /* Study 04. Everything its page shows. Percentages and counts only: no holdings, account sizes or personal trades. */
 (AURA.data=AURA.data||{})["04"]={
   answer:"Too high. Outcomes sold for 1 to 8 cents cost 3.98 cents on average and came true 2.9% of the time. Buying them lost money, and betting on the favourites instead didn't make any.",
-  world:{src:"worlds/04.html",title:"A rocky shore. Pull the sea back and it uncovers 100 shells, bought for 4 pearls. 3 of them hold one."},
+  world:{src:"worlds/04.html",title:"A racecourse. Pull to the right and 100 long shots run, backed for the price of 4 wreaths. 3 of them win one."},
   facts:[["Prices","Real trades on Polymarket"],["Tuned on","January 2024 to June 2025"],["Tested on","July 2025 to October 2026, once"],["Updated","29 December 2026"]],
   sections:[
     /* share of the price won back: one share of every outcome in the band, first time it was seen, test period, before fees */
     {type:"race",title:"",start:0,data:[["1\u20138\u00a2",73.5,"1 to 8 cents"],["8\u201315\u00a2",97.4,"8 to 15 cents"],["15\u201350\u00a2",98.7,"15 to 50 cents"],["50\u201385\u00a2",100,"50 to 85 cents"],["85\u201399\u00a2",99.9,"85 to 99 cents"]],
-      text:"Buy one share of every outcome in a price band. The blue part of the picture is how much of your money comes back, before fees."},
+      text:"Buy one share of every outcome in a price band. The coloured part of the picture is how much of your money comes back, before fees."},
     {type:"text",title:"The idea",body:[
       "On Polymarket you can buy a share in an outcome. It pays a dollar if the thing happens and nothing if it doesn't. So a price of 4 cents says there's a 4% chance.",
       "Racetracks have a well-known quirk: outsiders win less often than their odds say. I wanted to know if a prediction market has it too, and if there's money in it for either side."]},

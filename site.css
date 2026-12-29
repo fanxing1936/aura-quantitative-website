@@ -209,3 +209,4 @@ cite{font-style:italic}
 /* a study's small world: 3 by 2, with 100px under it for the caption */
 .world{max-width:1320px;margin:clamp(20px,3vw,44px) auto 0}.world .frame{position:relative;padding-bottom:calc(66.67% + 100px)}
 .world iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:none}.world .credit{padding-top:0;text-align:center}
+.coast{margin-top:clamp(36px,5vw,80px)}.coast .credit a{text-underline-offset:3px}
