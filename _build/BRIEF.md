@@ -9,6 +9,7 @@
 | 研究清单 | `folio.html` | 全部研究，也从 `studies/list.js` 来 |
 | 研究方法 | `method.html` | 怎么测、五条及格线、印章的意思、二十次猜涨跌的小游戏 |
 | 联系 | `contact.html` | 邮箱 |
+| 找不到页面 | `404.html` | 打错网址时 Cloudflare 自动显示它。链接都从 `/` 开始，双击打开时没有样式是正常的 |
 | 第 01 篇 | `studies/01.html` | One company, two prices，Not passed |
 | 第 02 篇 | `studies/02.html` | The next five minutes，Marginal |
 | 第 03 篇 | `studies/03.html` | Two companies, one trade，Not passed |
@@ -84,6 +85,7 @@
 | 首页的船和沉船 | `galleon` `wreck` `bare` `boat` `hulk` 各三张 | Hendrick Cornelisz Vroom, A Fleet at Sea, 1614。National Gallery of Art, Washington, 2021.97.1。公有领域。nga.gov/artworks/157388-fleet-sea |
 | 首页的小船 | `harbour` | 同一幅的一角 |
 | 联系页 | `lady-writing` | Johannes Vermeer, A Lady Writing, c. 1665。National Gallery of Art, Washington, 1962.10.1。美术馆开放数据里标着 openaccess。nga.gov/artworks/46437-lady-writing |
+| 找不到页面 | `adrift` | Thomas Cole, The Voyage of Life: Manhood, 1842。National Gallery of Art, Washington, 1971.16.3。美术馆开放数据里标着 openaccess。nga.gov/artworks/52452-voyage-life-manhood。刻版脚本 `_build/scripts/boat.py` |
 | 首页远处的城 | `city` | Thomas Cole, View of Florence, 1837。Cleveland Museum of Art, 1961.39。公有领域，页面写着可以复制、修改和分发。clevelandart.org/art/1961.39。窗口很宽时，右边用同一幅画左侧的屋顶镜像接上 |
 | 第 01 篇 | `venice` `venice-s` `share-01` | AI 生成，文件里带 OpenAI 的生成记录 |
 | 第 02 篇 | `town` `town-below` `share-02` | AI 生成，我自己确认的 |
